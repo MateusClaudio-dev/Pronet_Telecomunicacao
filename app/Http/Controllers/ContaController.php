@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
 use App\Http\Requests\ContaRequest;
 use App\Models\Conta;
@@ -10,14 +11,34 @@ use Illuminate\Support\Facades\Log;
 
 class ContaController extends Controller
 {
-    // Listar Contas
-    public function index() 
+    // Recupera os registro do BD
+    public function index(Request $request) 
     {
-        // Recupera os registro do BD
-        $contas = Conta::orderByDesc('created_at')->get();
+        // Filtra os dados pelo campo de pessquisa
+        $contas = Conta::when($request->has('nome'), function($whenQuery) use($request) {
+            $whenQuery->where('nome', 'like', '%' . $request->nome . '%');
+        })
+        // Filtra os dados pela data de início
+        ->when($request->filled('data-inicio'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '>=', \Carbon\Carbon::parse($request->data_inicio)->format
+            ('Y-m-d'));
+        })
+        // Filtra os dados pela data fim
+        ->when($request->filled('data_fim'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '<=', \Carbon\Carbon::parse($request->data_fim)->format
+            ('Y-m-d'));
+        })
+        ->orderByDesc('created_at')
+        ->paginate(10)
+        ->withQueryString();
 
         // Carrega a view
-        return view('contas.index', ['contas' => $contas]);
+        return view('contas.index', [
+            'contas' => $contas,
+            'nome' => $request->nome,
+            'data_inicio' => $request->data_inicio,
+            'data_fim' => $request->data_fim,
+        ]);
     }
 
     // Criar formulário
@@ -103,5 +124,29 @@ class ContaController extends Controller
         $contaSelecionadaId->delete();
 
         return redirect()->route('conta.index')->with('sucess', 'Conta apagada');
+    }
+
+    public function gerarPdf(Request $request) 
+    {
+        
+         // Filtra os dados pelo campo de pessquisa
+        $contas = Conta::when($request->has('nome'), function($whenQuery) use($request) {
+            $whenQuery->where('nome', 'like', '%' . $request->nome . '%');
+        })
+        // Filtra os dados pela data de início
+        ->when($request->filled('data-inicio'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '>=', \Carbon\Carbon::parse($request->data_inicio)->format
+            ('Y-m-d'));
+        })
+        // Filtra os dados pela data fim
+        ->when($request->filled('data_fim'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '<=', \Carbon\Carbon::parse($request->data_fim)->format
+            ('Y-m-d'));
+        })
+        ->orderByDesc('created_at')
+        ->get();
+
+        $pdf = PDF::loadView('contas.gerar-pdf', ['contas' => $contas])->setPaper('a4','portrait');
+        return $pdf->download('listar_contas.pdf');
     }
 }

@@ -77,7 +77,7 @@
                             class="form-control" 
                             id="vencimento" 
                             placeholder="Digite o vencimento"
-                            value="{{ old( 'vencimento', $conta->vencimento ) }}">
+                            value="{{ \Carbon\Carbon::parse( old( 'vencimento', $conta->vencimento ) )->format('d/m/Y') }}">
                     </div>
 
                     <div class="col-12">

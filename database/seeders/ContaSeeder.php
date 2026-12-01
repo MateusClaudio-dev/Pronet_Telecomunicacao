@@ -27,5 +27,26 @@ class ContaSeeder extends Seeder
                 'vencimento' => '2023-12-24'
             ]);
         }
+        if(!Conta::where('nome', 'Gás')->first()) {
+            Conta::create([
+                'nome' => 'Gás',
+                'valor' => '120',
+                'vencimento' => '2023-12-20'
+            ]);
+        }
+        if(!Conta::where('nome', 'Condominio')->first()) {
+            Conta::create([
+                'nome' => 'Academia',
+                'valor' => '190',
+                'vencimento' => '2023-12-25'
+            ]);
+        }
+        if(!Conta::where('nome', 'Plano de Sáude')->first()) {
+            Conta::create([
+                'nome' => 'Hapvida',
+                'valor' => '390',
+                'vencimento' => '2023-12-15'
+            ]);
+        }
     }
 }

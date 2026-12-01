@@ -12,20 +12,22 @@
         <title>Pronet | Telecomunicações</title>
     </head>
     <body>
-        <nav class="navbar navbar-light bg-light">
-        <div class="container">
-            <a class="navbar-brand d-flex" href="{{ route('conta.index') }}">
-                <img src="{{ asset('images/favicon.ico')}}">
-                <h1 class="">Pronet - Subúrbio Telecomunicações</h1>
-            </a>
-        </div>
-        </nav>
+        <header>
+            <nav class="navbar navbar-light bg-light">
+                <div class="container">
+                    <a class="navbar-brand d-flex" href="{{ route('conta.index') }}">
+                        <img src="{{ asset('images/favicon.ico')}}">
+                        <h1 class="">Pronet - Subúrbio Telecomunicações</h1>
+                    </a>
+                </div>
+            </nav>
         </header>
         <main>
             <div class="container">
                 @yield('content')
             </div>
         </main>
+        <footer></footer>
 
 
        

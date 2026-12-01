@@ -30,3 +30,5 @@ Route::get('/edit-conta/{contaSelecionadaId}', [ContaController::class, 'edit'])
 Route::put('/update-conta/{contaSelecionadaId}', [ContaController::class, 'update'])->name('conta.update');
 Route::delete('/destroy-conta/{contaSelecionadaId}', [ContaController::class, 'destroy'])->name('conta.destroy');
 
+Route::get('/gerar-pdf-conta', [ContaController::class, 'gerarPdf'])->name('conta.gerar-pdf');
+
