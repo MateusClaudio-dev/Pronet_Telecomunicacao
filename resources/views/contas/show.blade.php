@@ -18,11 +18,8 @@
                 </span>
             </div>
            
-            @if( session('sucess') )
-                <div class="alert alert-success m-3" id="alert" role="alert">
-                    {{ session('sucess') }}
-                </div>
-            @endif
+            <!-- Feedback de sucesso para o usúario -->
+            <x-alertSuccess />
 
             <div class="card-body">
                 <dl class="row">

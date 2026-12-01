@@ -13,8 +13,8 @@
             <tr style="background-color: #adb5bd ">
                 <th style="border: 1px solid #ccc">ID</th>
                 <th style="border: 1px solid #ccc">Nome</th>
-                <th style="border: 1px solid #ccc">Valor</th>
                 <th style="border: 1px solid #ccc">Vencimento</th>
+                <th style="border: 1px solid #ccc">Valor</th>
             </tr>
         </thead>
         <tbody>
@@ -22,8 +22,8 @@
                 <tr>
                     <td style="border: 1px solid #ccc; border-top: none;">{{$conta->id}}</td>
                     <td style="border: 1px solid #ccc; border-top: none;">{{$conta->nome}}</td>
-                    <td style="border: 1px solid #ccc; border-top: none;">{{ 'R$' . number_format($conta->valor, 2, ',', '.') }}</td>
                     <td style="border: 1px solid #ccc; border-top: none;">{{ \Carbon\Carbon::parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/Y')}}</td>
+                    <td style="border: 1px solid #ccc; border-top: none;">{{ 'R$' . number_format($conta->valor, 2, ',', '.') }}</td>
                 </tr>
             @empty
                 <tr>
@@ -32,6 +32,10 @@
                     </td>
                 </tr>
             @endforelse
+            <tr>
+                <td style="border: 1px solid #ccc; border-top: none;" colspan="3">Total</td>
+                <td>{{ 'R$' . number_format($totalValor, 2, ',', '.') }}</td>
+            </tr>
         </tbody>
     </table>
 </body>

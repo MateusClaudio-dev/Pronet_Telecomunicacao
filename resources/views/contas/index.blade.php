@@ -46,11 +46,8 @@
                 </span>
             </div>
            
-            @if( session('sucess') )
-                <div class="alert alert-success m-3" id="alert" role="alert">
-                    {{ session('sucess') }}
-                </div>
-            @endif
+            <!-- Feedback de sucesso para o usúario -->
+            <x-alert />
 
             <div class="card-body">
                 <table class="table">
@@ -76,10 +73,16 @@
                                     <a href="{{ route('conta.edit', ['contaSelecionadaId' => $conta->id] ) }}">
                                         <button class="btn btn-outline-primary btn-sm me-2">Editar</button>
                                     </a>
-                                    <form action="{{ route('conta.destroy', ['contaSelecionadaId' => $conta->id] ) }}" method="POST">
+                                    <form id="formExcluir{{$conta->id}}" action="{{ route('conta.destroy', ['contaSelecionadaId' => $conta->id] ) }}" method="POST">
                                         @csrf
                                         @method('delete')
-                                        <button class="btn btn-danger btn-sm me-2" type="submit" onclick="return confirm('Você realmente deseja apagar? Essa ação não poderar ser desfeita!')" >Apagar</button>
+                                        <button
+                                            type="submit"
+                                            class="btn btn-danger btn-sm me-2"  
+                                            onclick="confirmarExclusao(event, '{{ $conta->id }}' )">
+                                            
+                                            Apagar
+                                        </button>
                                     </form>
                                 </td>
                             </tr>

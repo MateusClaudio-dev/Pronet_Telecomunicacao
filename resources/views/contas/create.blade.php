@@ -12,11 +12,8 @@
                 </div>
             </div>
            
-            @if( session('sucess') )
-                <div class="alert alert-success m-3" id="alert" role="alert">
-                    {{ session('sucess') }}
-                </div>
-            @endif
+            <!-- Feedback de sucesso para o usúario -->
+            <x-alertSuccess />
 
             @if($errors->any())
                 <div class="alert alert-danger m-3" id="alert" role="alert">

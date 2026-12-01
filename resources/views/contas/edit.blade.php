@@ -18,20 +18,9 @@
                 </span>
             </div>
            
-            @if( session('sucess') )
-                <div class="alert alert-success m-3" role="alert">
-                    {{ session('sucess') }}
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="alert alert-danger m-3" id="alert" role="alert">
-                    @foreach($errors->all() as $error)
-                        {{$error}}
-                    @endforeach
-                </div>
-            @endif
-
+            <!-- Feedback de sucesso/erro para o usúario -->
+            <x-alert />
+            
             <div class="card-body">
                 <form class="row g-3" action="{{ route('conta.update', ['contaSelecionadaId' => $conta->id]) }}" method="POST">
                     @csrf
@@ -77,7 +66,7 @@
                             class="form-control" 
                             id="vencimento" 
                             placeholder="Digite o vencimento"
-                            value="{{ \Carbon\Carbon::parse( old( 'vencimento', $conta->vencimento ) )->format('d/m/Y') }}">
+                            value="{{ old('vencimento', $conta->vencimento ? \Carbon\Carbon::parse($conta->vencimento)->format('d/m/Y') : '') }}">
                     </div>
 
                     <div class="col-12">

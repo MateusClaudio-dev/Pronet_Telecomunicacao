@@ -65,7 +65,7 @@ class ContaController extends Controller
             Log::info('Conta cadastrada', ['id' => $conta->id, 'conta' => $conta]);
 
             // Redirecionar para tela de vizualização + mensagem de sucesso.
-            return redirect()->route('conta.show', ['contaSelecionadaId' => $conta->id])->with('sucess', 'Cliente cadastrada com sucesso');
+            return redirect()->route('conta.show', ['contaSelecionadaId' => $conta->id])->with('success', 'Cliente cadastrada com sucesso');
             
         } catch (Exception $error) {
             // Salvar Log
@@ -100,14 +100,14 @@ class ContaController extends Controller
            $contaEditada = $contaSelecionadaId->update([
             'nome' => $request->nome,
             'valor' => str_replace( ',', '.', str_replace( '.', '', $request->valor) ),
-            'vencimento' => $request->vencimento
+            'vencimento' => \Carbon\Carbon::createFromFormat('d/m/Y', $request->vencimento)->format('Y-m-d')
         ]);
 
         // Salvar log
         Log::info('Conta editada', ['conta' => $contaSelecionadaId]);
         
         // Redirecionar para tela de vizualização + mensagem de sucesso.
-        return redirect()->route('conta.show', ['contaSelecionadaId' => $contaSelecionadaId->id])->with('sucess', 'Registro editado com sucesso');
+        return redirect()->route('conta.show', ['contaSelecionadaId' => $contaSelecionadaId->id])->with('success', 'Registro editado com sucesso');
 
         } catch (Exception $error) {
             // Salvar Log
@@ -123,7 +123,7 @@ class ContaController extends Controller
     {
         $contaSelecionadaId->delete();
 
-        return redirect()->route('conta.index')->with('sucess', 'Conta apagada');
+        return redirect()->route('conta.index')->with('success', 'Conta apagada');
     }
 
     public function gerarPdf(Request $request) 
@@ -134,7 +134,7 @@ class ContaController extends Controller
             $whenQuery->where('nome', 'like', '%' . $request->nome . '%');
         })
         // Filtra os dados pela data de início
-        ->when($request->filled('data-inicio'), function($whenQuery) use($request) {
+        ->when($request->filled('data_inicio'), function($whenQuery) use($request) {
             $whenQuery->where('vencimento', '>=', \Carbon\Carbon::parse($request->data_inicio)->format
             ('Y-m-d'));
         })
@@ -146,7 +146,13 @@ class ContaController extends Controller
         ->orderByDesc('created_at')
         ->get();
 
-        $pdf = PDF::loadView('contas.gerar-pdf', ['contas' => $contas])->setPaper('a4','portrait');
+        $totalValor = $contas->sum('valor');
+
+        $pdf = PDF::loadView('contas.gerar-pdf', [
+            'contas' => $contas,
+            'totalValor' => $totalValor
+        ])->setPaper('a4','portrait');
+
         return $pdf->download('listar_contas.pdf');
     }
 }

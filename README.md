@@ -63,3 +63,10 @@ composer require barryvdh/laravel-dompdf
 ```
 
 
+Opcional: Instalar a biblioteca para as caixas de dialogo
+Atual: CDN - <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+```
+npm install sweetalert2
+```
+
+
