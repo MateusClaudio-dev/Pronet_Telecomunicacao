@@ -13,7 +13,7 @@
             </div>
            
             <!-- Feedback de sucesso para o usúario -->
-            <x-alertSuccess />
+            <x-alert />
 
             @if($errors->any())
                 <div class="alert alert-danger m-3" id="alert" role="alert">

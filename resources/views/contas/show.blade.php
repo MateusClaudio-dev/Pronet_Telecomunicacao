@@ -19,7 +19,7 @@
             </div>
            
             <!-- Feedback de sucesso para o usúario -->
-            <x-alertSuccess />
+            <x-alert />
 
             <div class="card-body">
                 <dl class="row">
@@ -34,6 +34,9 @@
 
                     <dt class="col-sm-3">Data de vencimento</dt>
                     <dd class="col-sm-9">{{ \Carbon\Carbon:: parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/y')}}
+
+                    <dt class="col-sm-3">Situação</dt>
+                    <dd class="col-sm-9">{{ $conta->situacaoConta->nome }}</dd>
 
                     <dt class="col-sm-3">Cliente desde</dt>
                     <dd class="col-sm-9">{{ \Carbon\Carbon::parse($conta->created_at)->format('d/m/Y H:i:s') }}

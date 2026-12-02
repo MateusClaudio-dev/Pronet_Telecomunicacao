@@ -55,8 +55,8 @@
                         <tr>
                             <th ecope="col">Nome</th>
                             <th ecope="col">Plano</th>
-                            <!-- <th ecope="col">Data de pagamento</th> -->
                             <th ecope="col">Vencimento</th>
+                            <th ecope="col">Situação</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -64,8 +64,8 @@
                             <tr>
                                 <td>{{$conta->nome}}</td>
                                 <td>{{ number_format($conta->valor, 2, ',', '.') }}</td>
-                                <!-- <td>1º dia útil</td> -->
                                 <td>{{ \Carbon\Carbon::parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/Y') }}</td>
+                                <td>{!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}</td>
                                 <td class="d-md-flex justify-content-center">
                                     <a href="{{ route('conta.show', ['contaSelecionadaId' => $conta->id] ) }}">
                                         <button class="btn btn-outline-primary btn-sm me-2">Ver detalhes</button>

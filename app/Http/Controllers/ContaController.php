@@ -28,10 +28,13 @@ class ContaController extends Controller
             $whenQuery->where('vencimento', '<=', \Carbon\Carbon::parse($request->data_fim)->format
             ('Y-m-d'));
         })
+        ->with('situacaoConta')
         ->orderByDesc('created_at')
         ->paginate(10)
         ->withQueryString();
 
+        
+        
         // Carrega a view
         return view('contas.index', [
             'contas' => $contas,

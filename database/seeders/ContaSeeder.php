@@ -36,16 +36,44 @@ class ContaSeeder extends Seeder
         }
         if(!Conta::where('nome', 'Condominio')->first()) {
             Conta::create([
-                'nome' => 'Academia',
+                'nome' => 'Condominio',
                 'valor' => '190',
                 'vencimento' => '2023-12-25'
             ]);
         }
-        if(!Conta::where('nome', 'Plano de Sáude')->first()) {
+        if(!Conta::where('nome', 'Hapvida')->first()) {
             Conta::create([
                 'nome' => 'Hapvida',
                 'valor' => '390',
                 'vencimento' => '2023-12-15'
+            ]);
+        }
+        if(!Conta::where('nome', 'Academia')->first()) {
+            Conta::create([
+                'nome' => 'Academia',
+                'valor' => '150',
+                'vencimento' => '2023-12-10'
+            ]);
+        }
+        if(!Conta::where('nome', 'Aluguel')->first()) {
+            Conta::create([
+                'nome' => 'Aluguel',
+                'valor' => '750',
+                'vencimento' => '2023-12-10'
+            ]);
+        }
+        if(!Conta::where('nome', 'Conta de luz')->first()) {
+            Conta::create([
+                'nome' => 'Conta de luz',
+                'valor' => '147.42',
+                'vencimento' => '2023-12-23'
+            ]);
+        }
+        if(!Conta::where('nome', 'Conta de água')->first()) {
+            Conta::create([
+                'nome' => 'Conta de água',
+                'valor' => '80.50',
+                'vencimento' => '2023-12-20'
             ]);
         }
     }

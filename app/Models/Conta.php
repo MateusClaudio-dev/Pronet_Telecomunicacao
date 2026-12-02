@@ -14,4 +14,9 @@ class Conta extends Model
 
     // Indica quais colunas podem ser cadastradas
     protected $fillable = ['nome', 'valor', 'vencimento'];
+
+    public function situacaoConta()
+    {
+        return $this->belongsTo(SituacaoConta::class);
+    }
 }
