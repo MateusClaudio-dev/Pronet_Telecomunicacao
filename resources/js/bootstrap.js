@@ -4,12 +4,22 @@
  * CSRF token as a header based on the value of the "XSRF" token cookie.
  */
 
-// Importa o frameWork bootstrap
+// Importar o frameWork bootstrap
 import 'bootstrap';
 
+// importar o jquery
+import jQuery from 'jquery';
+window.$ = jQuery;
+
+// Importar o select2
+import select2 from 'select2';
+select2();
+
+// Importar o axios
 import axios from 'axios';
 window.axios = axios;
 
+// Importar o sweetalert2
 import Swal from 'sweetalert2'
 window.Swal = Swal
 
