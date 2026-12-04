@@ -1,0 +1,5 @@
+/* Importa o CSS do select2 */
+@import 'select2/dist/css/select2.min.css';
+
+/* Importa o CSS do tema do Bootstrap 5 para o select2 */
+@import 'select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css';
