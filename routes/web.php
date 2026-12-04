@@ -29,6 +29,8 @@ Route::get('/show-conta/{contaSelecionadaId}', [ContaController::class, 'show'])
 Route::get('/edit-conta/{contaSelecionadaId}', [ContaController::class, 'edit'])->name('conta.edit');
 Route::put('/update-conta/{contaSelecionadaId}', [ContaController::class, 'update'])->name('conta.update');
 Route::delete('/destroy-conta/{contaSelecionadaId}', [ContaController::class, 'destroy'])->name('conta.destroy');
+Route::get('/change-situation-conta/{contaSelecionadaId}', [ContaController::class, 'changeSituation'])->name('conta.change-situation');
 
 Route::get('/gerar-pdf-conta', [ContaController::class, 'gerarPdf'])->name('conta.gerar-pdf');
+Route::get('/gerar-csv-conta', [ContaController::class, 'gerarCsv'])->name('conta.gerar-csv');
 
