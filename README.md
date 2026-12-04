@@ -32,12 +32,10 @@ Executar as Seed
 php artisan db:seed
 ```
 
-
 Iniciar o projeto
 ```
 php artisan serve
 ```
-
 
 Executar as bibliotecas do Node.js
 ```
@@ -51,22 +49,35 @@ Acessar o conteudo padrão do Laravel
 http://127.0.0.1:8000\
 ```
 
-
 Traduzir para o português
 https://github.com/lucascudo/laravel-pt-br-localization
 ```
-
 
 Instalar a biblioteca para gerar PDF
 ```
 composer require barryvdh/laravel-dompdf
 ```
 
-
-Opcional: Instalar a biblioteca para as caixas de dialogo
-Atual: CDN - <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+Opcional: Instalar a biblioteca para as caixas de dialogo SweetAlert2
 ```
 npm install sweetalert2
 ```
 
+Atual: CDN - <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+```
 
+Instalar a biblioteca para o Select2
+```
+npm install select2
+```
+
+Instalar o jQuery
+```
+
+npm install jquery
+```
+
+Instalar o tema do Bootstrap 5 para o select2
+```
+npm install select2-bootstrap-5-theme
+```

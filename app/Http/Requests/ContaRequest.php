@@ -24,7 +24,8 @@ class ContaRequest extends FormRequest
         return [
             'nome' => 'required',
             'valor' => 'required|max:10',
-            'vencimento' => 'required'
+            'vencimento' => 'required',
+            'situacao_conta_id' => 'required'
         ];
     }
 
@@ -35,6 +36,7 @@ class ContaRequest extends FormRequest
             'valor.required' => 'O campo valor é obrigatório.',
             'valor.max' => 'O preço pode ter no máximo 8 números.',
             'vencimento.required' => 'O campo vencimento é obrigatório.',
+            'situacao_conta_id.required' => 'O campo situação da conta é obrigatório.',
         ];
     }
 }
