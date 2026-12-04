@@ -5,7 +5,9 @@
                 <div class="left_header d-flex">
                     <a href="{{ route( 'conta.index' ) }}">
                         <button class="btn btn-primary btn-sm me-3">
-                            <span class="material-symbols-outlined text-center">arrow_back</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                            </svg>
                         </button>
                     </a>   
                     <span>Cadastrar cliente</span>
@@ -15,20 +17,14 @@
             <!-- Feedback de sucesso para o usúario -->
             <x-alert />
 
-            @if($errors->any())
-                <div class="alert alert-danger m-3" id="alert" role="alert">
-                    @foreach($errors->all() as $error)
-                        {{$error}}<br>
-                    @endforeach
-                </div>
-            @endif
+            
 
             <div class="card-body">
                 <form class="row g-3" action="{{ route('conta.store') }}" method="POST">
                     @csrf
                     
-                    <div class="col-12">
-                        <label for="nome" class="form-label">Nome Completo</label>
+                    <div class="col-md-12 col-sm-12">
+                        <label for="nome" class="form-label">Titulo</label>
                         <input 
                             type="text" 
                             name="nome" 
@@ -38,7 +34,7 @@
                             value="{{ old('nome') }}">
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-md-4 col-sm-12">
                         <label for="valor" class="form-label">Plano contratado</label>
                         <input 
                             type="text" 
@@ -49,7 +45,7 @@
                             value="{{ old('valor') }}">
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-md-4 col-sm-12">
                         <label for="vencimento" class="form-label">Data de vencimento</label>
                         <input 
                             type="date" 
@@ -60,11 +56,26 @@
                             value="{{ old( 'vencimento')}}">
                     </div>
 
-                    <div class="col-12">
-                        <a class="btn btn-warning btn-sm" href="{{ route('conta.index') }}">
+                    <div class="col-md-4 col-sm-12 ">
+                        <label for="situacao_conta_id" class="form-label">Situação da conta</label>
+                        <select name="situacao_conta_id" id="situacao_conta_id" class="form-select select2">
+                            <option value="">Selecione</option>
+                            @forelse ($situacoes as $situacao)
+                                <option value="{{ $situacao->id }}" 
+                                {{ old('situacao_conta_id') == $situacao->id ? 'selected' : '' }}>
+                                    {{ $situacao->nome }}
+                                </option>
+                            @empty
+                                <option value="">Nenhuma situação disponível</option>
+                            @endforelse
+                        </select>
+                    </div>
+
+                    <div class="mt-3 col-md-12 col-sm-12  d-flex justify-content-end gap-2">
+                        <a class="btn btn-secondary btn-sm" href="{{ route('conta.index') }}">
                              Cancelar
                         </a>
-                        <button class="btn btn-secondary btn-sm" type="submit">Cadastrar</button>
+                        <button class="btn btn-success btn-sm" type="submit">Cadastrar</button>
                     </div>
                 </form>
             </div>

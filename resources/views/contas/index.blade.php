@@ -3,7 +3,7 @@
 @section('content')
     <div class="card mt-3 mb-4 border-ligth shadow">
         <div class="card-header d-flex justify-content-between">
-            <span>Pesquisar</span>
+            <span>Pesquisar pelo(a):</span>
         </div>
 
         <div class="card-body">
@@ -38,12 +38,40 @@
 
     </div>
         <div class="card mt-4 mb-4 border-light shadow">
-            <div class="card-header d-flex justify-content-between">
+            
+            <div class="card-header d-flex justify-content-between align-items-center">
                 <span>Registro de clientes</span>
-                <span>
-                    <a class="btn btn-success btn-sm" href="{{ route('conta.create') }}">Cadastrar novo cliente</a>    
-                    <a class="btn btn-warning btn-sm" href="{{ url('gerar-pdf-conta?' . request()->getQueryString() ) }}">Gerar PDF</a>    
-                </span>
+
+                <div class="actions d-flex gap-2 align-items-center">
+                    <span>
+                        <a 
+                            class="btn btn-success btn-sm" 
+                            href="{{ route('conta.create') }}">
+                            Cadastrar nova conta
+                        </a> 
+                    </span>    
+                    <div class="dropdown">
+                        <button class="btn btn-warning btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/>
+                            </svg>
+                            Exportar
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="{{ url('gerar-pdf-conta?' . request()->getQueryString()) }}">
+                                    PDF
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url('gerar-csv-conta?' . request()->getQueryString()) }}">
+                                    Excel
+                                </a>
+                            </li>
+                            <li><a class="dropdown-item" href="#">Word</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
            
             <!-- Feedback de sucesso para o usúario -->
@@ -51,6 +79,7 @@
 
             <div class="card-body">
                 <table class="table">
+                    @if($contas->count() > 0)
                     <thead>
                         <tr>
                             <th ecope="col">Nome</th>
@@ -59,13 +88,24 @@
                             <th ecope="col">Situação</th>
                         </tr>
                     </thead>
+                    @endif
                     <tbody>
                         @forelse ($contas as $conta)
                             <tr>
                                 <td>{{$conta->nome}}</td>
                                 <td>{{ number_format($conta->valor, 2, ',', '.') }}</td>
                                 <td>{{ \Carbon\Carbon::parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/Y') }}</td>
-                                <td>{!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}</td>
+                                <td>
+                                    <a id="situation"href="{{ route('conta.change-situation', ['contaSelecionadaId' => $conta->id]) }}"
+                                    tabindex="0"
+                                    role="button"
+                                    data-bs-toggle="popover" 
+                                    data-bs-trigger="hover" 
+                                    title="Clique para alterar a situação" 
+                                    data-bs-content="Clique para alterar a situação desta conta.">
+                                        {!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}
+                                    </a>
+                                </td>
                                 <td class="d-md-flex justify-content-center">
                                     <a href="{{ route('conta.show', ['contaSelecionadaId' => $conta->id] ) }}">
                                         <button class="btn btn-outline-primary btn-sm me-2">Ver detalhes</button>
@@ -87,7 +127,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <span class="alert alert-primary card mt-3 mb-3" style="color: black;">
+                            <span class=" col-12 btn btn-primary btn mt-3 mb-3" style="color: white;">
                                 Nenhum registro encontrado
                             </span>
                         @endforelse

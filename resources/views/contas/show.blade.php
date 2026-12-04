@@ -5,7 +5,9 @@
                 <div class="left_header d-flex">
                     <a href="{{ route( 'conta.index' ) }}">
                         <button class="btn btn-primary btn-sm me-3">
-                            <span class="material-symbols-outlined text-center">arrow_back</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                            </svg>
                         </button>
                     </a>   
                 <span>Detalhes do cliente</span>
@@ -36,8 +38,10 @@
                     <dd class="col-sm-9">{{ \Carbon\Carbon:: parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/y')}}
 
                     <dt class="col-sm-3">Situação</dt>
-                    <dd class="col-sm-9">{{ $conta->situacaoConta->nome }}</dd>
-
+                    <dd class="col-sm-9">
+                        <a href="{{ route('conta.change-situation', ['contaSelecionadaId' => $conta->id]) }}">
+                            {!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}</dd>
+                        </a>
                     <dt class="col-sm-3">Cliente desde</dt>
                     <dd class="col-sm-9">{{ \Carbon\Carbon::parse($conta->created_at)->format('d/m/Y H:i:s') }}
 
